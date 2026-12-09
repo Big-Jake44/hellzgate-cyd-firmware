@@ -1,10 +1,10 @@
-# Hellzgate CYD Display Firmware v16
+# Hellzgate CYD Display Firmware v16.1
 
-<img src="photos/v16_master_mockup.png" alt="v16 main screen, HZ Red and default themes (rendered mockup, not a hardware photo)" width="400">
+<img src="photos/v16_master_mockup.png" alt="v16 main screen (v16 white-text mockup), HZ Red and default themes (rendered mockup, not a hardware photo)" width="400">
 <img src="photos/v16_rotate_cycle.png" alt="v16 Rotate cycle: landscape, portrait, landscape flipped, portrait flipped (rendered mockup, not a hardware photo)" width="400">
 <img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme (v15 and earlier)" width="400">
 
-*The two v16 images are rendered mockups, not hardware photos. The green photo shows an earlier version on real hardware.*
+*The two v16 images are rendered mockups, not hardware photos. The green photo shows an earlier version on real hardware. The v16 mockups show the v16 white text; in v16.1 the text takes the color you pick in the menu.*
 
 ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display **ESP32-2432S028R (2USB variant)**, a 320x240 TFT with XPT2046 resistive touch.
 
@@ -14,12 +14,20 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 
 - Joins the Hellzgate Wi-Fi access point (`hellzgate`) as a station and shows the status from the AP (nodes 1-9).
 - Animated leprechaun sprite: 120x120, 13 expressions, with the **HZ logo** on his hat and **pulsing eyes**. In landscape he can be dragged, and his position is saved.
-- White text and lines on every screen. The color you pick in the menu themes the leprechaun's HZ logo and eyes.
+- Text and lines on every screen use the color you pick in the menu (white is one of the options). HZ Red also themes the leprechaun's HZ logo and eyes.
 - Hamburger menu with the color options, **Rotate** and **Calibrate Touch**. The menu stays open until you tap the **X** in its upper-right corner.
 - **Rotate:** turns the screen 90° clockwise per tap, through all four orientations. The choice is saved.
 - Calibrate Touch: a four-corner calibration saved to NVS and to the SD card (`/cyd_touch_cal.txt`).
 - Evil-twin detection alerts flash for 15 seconds at most, then rest 5 minutes between flashes while the condition persists. Flock-only alerts rest 2.5 minutes. The cycle resets when the condition clears.
 - MAC/OUI device logging to the SD card.
+
+## Changes in v16.1
+
+- **Font follows the menu color.** In v16 the text and lines were forced white in every theme. Now the header, status and GPS lines, node table, divider, footer, hamburger button, menu frame, X, the Rotate and Calibrate Touch labels and the calibration screens all use the color selected in the menu: Neon Green gives green text, Neon Orange orange, and so on, and HZ Red gives HZ Red text.
+- **White is now one of the menu colors** (new row, after HZ Red), no longer the forced default. The default after a fresh flash is Neon Green.
+- Menu order: Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue, HZ Red, White, Rotate, Calibrate Touch (9 rows; the popup is 12 px taller and keeps the same bottom edge). Saved color choices still map to the same colors.
+- Unchanged from v16: the leprechaun, the HZ and eye colors (green pulsing eyes, red in HZ Red), the menu staying open until the X is tapped, Rotate turning 90 deg clockwise per tap, and the portrait layout.
+- Not tested on hardware yet.
 
 ## Changes in v16
 
@@ -31,7 +39,7 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 - **Lower speech bubble:** the bubble sits just above the hat. Its size, text and rounded style are unchanged.
 - **White UI:** the header, status and GPS lines, node table, divider, footer and hamburger button are white in every theme. The menu labels keep their own colors.
 - **Sticky menu:** picking a color or Rotate applies it and leaves the menu open. The menu closes only when you tap the **X** box in its upper-right corner. Tapping outside the menu does nothing. **Calibrate Touch** closes the menu, because calibration uses the full screen.
-- **Rotate:** a new menu row between HZ Red and Calibrate Touch. Each tap turns the screen 90° clockwise: landscape, portrait, landscape flipped, portrait flipped, then back to landscape. Each screen saves its own orientation, so it comes back the same way after a reboot.
+- **Rotate:** a new menu row between HZ Red and Calibrate Touch (v16 order; see v16.1 for the current menu). Each tap turns the screen 90° clockwise: landscape, portrait, landscape flipped, portrait flipped, then back to landscape. Each screen saves its own orientation, so it comes back the same way after a reboot.
 - **Portrait layout:** all the info is at the top: the header, status lines and nodes 1-9. The leprechaun is pinned to the bottom, with a two-line footer and the hamburger beside him, and the menu pops up from the bottom. Landscape keeps the v15 layout.
 - **Touch follows the rotation.** Calibrate Touch always runs in landscape, and the screen then returns to your saved orientation. One calibration works for every orientation.
 - Menu order: Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue, HZ Red, Rotate, Calibrate Touch. Saved color choices still map to the same colors.
@@ -40,20 +48,21 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 
 ## Flashing
 
-**Latest: v16**
+**Latest: v16.1**
 
-File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16_merged_0x0.bin` (4,128,768 bytes)
+File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16.1_merged_0x0.bin` (4,128,768 bytes)
 
-**SHA-256:** `c77bfbeb03238a212c56892b25b25c1f5e9bacc71c558d599ec494287fe62946`
+**SHA-256:** `f1083d38fa40eff80d5d4a220f985836784ed6974f82ca8827558b2f4f7d58b8`
 
 This is a single merged image containing the bootloader, partition table, app and SPIFFS. Flash it at offset **0x0** on a **4 MB** flash, the same way as before.
 
 **Older versions, still available**
 
+- v16: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16_merged_0x0.bin` (4,128,768 bytes). SHA-256: `c77bfbeb03238a212c56892b25b25c1f5e9bacc71c558d599ec494287fe62946`
 - v15: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v15_merged_0x0.bin` (4,128,768 bytes). SHA-256: `b3ecff4d50f1b46efe0de12f4e936003321e21267cbb776a0bb8714f218faab4`
 - v14: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin` (4,128,768 bytes). SHA-256: `ad8c9b37940071894b71838665754c2956e8565d8f1c46d25ce1d3817319b531`
 
-All of them are flashed at offset **0x0** with the same steps. To flash an older one, use its file name in place of the v16 one.
+All of them are flashed at offset **0x0** with the same steps. To flash an older one, use its file name in place of the v16.1 one.
 
 **Recommended: esptool.py**
 
@@ -72,7 +81,7 @@ esptool.py --chip esp32 --port <PORT> erase_flash
 Then flash:
 
 ```
-esptool.py --chip esp32 --port <PORT> --baud 921600 write_flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16_merged_0x0.bin
+esptool.py --chip esp32 --port <PORT> --baud 921600 write_flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16.1_merged_0x0.bin
 ```
 
 Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0` on Linux or macOS.
@@ -80,7 +89,7 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 **Alternative for Windows: Espressif Flash Download Tool (GUI)**
 
 1. Choose **ESP32**.
-2. Add the one v16 bin file at address `0x0`.
+2. Add the one v16.1 bin file at address `0x0`.
 3. Set SPI SPEED to **40 MHz** and SPI MODE to **DIO**.
 4. Select the COM port.
 5. Click Start.
@@ -88,6 +97,14 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 **If Rotate turns the wrong way:** each tap is meant to turn the picture clockwise. If it turns counter-clockwise on your panel, the source has a one-line switch, `#define HZ_ROTATE_CCW_PANEL 1`, which needs a rebuild. Touch follows the switch automatically.
 
 ## Changelog
+
+### v16.1
+
+- The font color now follows the selected menu color (neon green, orange, pink, purple, blue, HZ Red). It is no longer forced white.
+- White is now one of the menu color options instead of the forced default.
+- Menu is 9 rows: 7 colors, Rotate, Calibrate Touch. Saved color choices are unchanged.
+- Everything else is unchanged from v16.
+- Not tested on hardware yet.
 
 ### v16
 
@@ -126,6 +143,7 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 
 - **v15:** add a neon red color option named **HZ Red** to the menu colors. **Built** in v15.
 - **v16:** HZ hat, pulsing eyes, white UI, sticky menu and Rotate. **Built** in v16.
+- **v16.1:** font follows the menu color, White added as a menu option. **Built** in v16.1.
 - **Later:** adapt the firmware to other screen sizes. The target size is still to be decided.
 
 ## Note
