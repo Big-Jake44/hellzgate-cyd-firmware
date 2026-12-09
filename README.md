@@ -1,8 +1,8 @@
 # Hellzgate CYD Display Firmware v15
 
-<img src="photos/hellzgate_cyd_neon_pink_menu_open.jpg" alt="Color menu open, pink theme" width="400">
-<img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme" width="400">
 <img src="photos/Hellzgate_v15_HZ_Red_selected_mockup.png" alt="v15 HZ Red theme with color menu open (rendered mockup, not a hardware photo)" width="400">
+<img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme" width="400">
+<img src="photos/hellzgate_cyd_neon_pink_menu_open.jpg" alt="Color menu open, pink theme" width="400">
 *Rendered mockup of v15 with HZ Red selected, not a hardware photo.*
 
 ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display **ESP32-2432S028R (2USB variant)**, a 320x240 TFT with XPT2046 resistive touch.
