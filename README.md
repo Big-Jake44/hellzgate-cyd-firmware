@@ -1,7 +1,9 @@
-# Hellzgate CYD Display Firmware v14
+# Hellzgate CYD Display Firmware v15
 
 <img src="photos/hellzgate_cyd_neon_pink_menu_open.jpg" alt="Color menu open, pink theme" width="400">
 <img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme" width="400">
+<img src="photos/Hellzgate_v15_HZ_Red_selected_mockup.png" alt="v15 HZ Red theme with color menu open (rendered mockup, not a hardware photo)" width="400">
+*Rendered mockup of v15 with HZ Red selected, not a hardware photo.*
 
 ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display **ESP32-2432S028R (2USB variant)**, a 320x240 TFT with XPT2046 resistive touch.
 
@@ -14,6 +16,13 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 - Hamburger menu with color options and **Calibrate Touch**, a four-corner calibration saved to NVS and to the SD card (`/cyd_touch_cal.txt`).
 - Evil-twin detection alerts flash for 15 seconds at most, then rest 5 minutes between flashes while the condition persists. Flock-only alerts rest 2.5 minutes. The cycle resets when the condition clears.
 - MAC/OUI device logging to the SD card.
+
+## Changes in v15
+
+- **HZ Red:** a new neon red color option (RGB565 `0xF804`) in the hamburger color menu, right after Neon Blue and before Calibrate Touch. The menu now has 7 rows.
+- Saved color choices still map to the same colors.
+- Everything from v14 is included: the menu-tap X/Y fix, holding the hamburger for 2.5 seconds to open Calibrate Touch, and the rounded speech bubble corners.
+- Not tested on hardware yet.
 
 ## Changes in v14
 
@@ -28,6 +37,16 @@ Carried over from v13:
 - A larger 120x120 leprechaun with a three-leaf shamrock.
 
 ## Flashing
+
+**Latest: v15**
+
+File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v15_merged_0x0.bin` (4,128,768 bytes)
+
+**SHA-256:** `b3ecff4d50f1b46efe0de12f4e936003321e21267cbb776a0bb8714f218faab4`
+
+The v14 bin is still available below. Both are flashed at offset **0x0** with the same steps; use the v15 file name in place of the v14 one.
+
+**Also available: v14**
 
 File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin` (4,128,768 bytes)
 
@@ -67,6 +86,13 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 
 ## Changelog
 
+### v15
+
+- New neon red color option, HZ Red (RGB565 `0xF804`), in the hamburger color menu right after Neon Blue and before Calibrate Touch. The menu now has 7 rows.
+- Saved color choices still map to the same colors.
+- Includes everything from v14.
+- Not tested on hardware yet.
+
 ### v14
 
 - Hamburger menu rows now respond to taps (fixed swapped X/Y in the default touch mapping, present since v9).
@@ -83,7 +109,7 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 
 ## Planned
 
-- **v15:** add a neon red color option named **HZ Red** to the menu colors. Planned only, not built yet.
+- **v15:** add a neon red color option named **HZ Red** to the menu colors. **Built** in v15.
 
 ## Note
 
