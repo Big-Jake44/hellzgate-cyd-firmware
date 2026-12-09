@@ -1,5 +1,8 @@
 # Hellzgate CYD Display Firmware v14
 
+<img src="photos/hellzgate_cyd_neon_pink_menu_open.jpg" alt="Color menu open, pink theme" width="400">
+<img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme" width="400">
+
 ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display **ESP32-2432S028R (2USB variant)**, a 320x240 TFT with XPT2046 resistive touch.
 
 > Display driver: this build is compiled with the TFT_eSPI **ILI9341_2** driver, with inversion off. That is the driver this display build uses on this board.
