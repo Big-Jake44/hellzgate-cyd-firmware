@@ -1,4 +1,4 @@
-# Hellzgate CYD Display Firmware v13
+# Hellzgate CYD Display Firmware v14
 
 ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display **ESP32-2432S028R (2USB variant)**, a 320x240 TFT with XPT2046 resistive touch.
 
@@ -12,19 +12,25 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 - Evil-twin detection alerts flash for 15 seconds at most, then rest 5 minutes between flashes while the condition persists. Flock-only alerts rest 2.5 minutes. The cycle resets when the condition clears.
 - MAC/OUI device logging to the SD card.
 
-## Changes in v13
+## Changes in v14
 
-- While connected, the all-channel Wi-Fi scan interval is backed off from 8 seconds to 45 seconds. A scan never runs during a status fetch or a rejoin, and a scan is aborted after 10 seconds. This fixes the lockups and the "unavailable" fallback page.
-- Non-blocking HTTP with 2.5 second timeouts, and non-blocking reconnect.
-- A 20 second task watchdog restarts the board automatically if it hangs.
-- More reliable touch: a pressure check, the median of 5 samples, and a larger hamburger hit area.
-- A larger, redrawn leprechaun.
+- **Menu tap fix:** the hamburger menu rows now respond to taps. In v13 the menu opened, but tapping a row just closed it. The root cause was swapped X/Y in the default touch mapping, which had been there since v9.
+- **Calibrate Touch shortcut:** holding the hamburger for 2.5 seconds opens Calibrate Touch.
+- **Rounded speech bubble:** the leprechaun's speech bubble now has rounded corners (radius 5).
+
+Carried over from v13:
+
+- No hang when offline: scans run every 45 seconds while connected, HTTP runs in its own task, and a 20 second watchdog restarts the board if it hangs.
+- Median-filtered touch.
+- A larger 120x120 leprechaun with a three-leaf shamrock.
 
 ## Flashing
 
-File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v13_merged_0x0.bin`
+File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin` (4,128,768 bytes)
 
-This is a merged image (bootloader, partition table, app, and SPIFFS). Flash it at offset **0x0** on a **4 MB** flash.
+This is a single merged image (bootloader, partition table, app, and SPIFFS). Flash it at offset **0x0** on a **4 MB** flash.
+
+**SHA-256:** `ad8c9b37940071894b71838665754c2956e8565d8f1c46d25ce1d3817319b531`
 
 **Recommended: esptool.py**
 
@@ -34,23 +40,48 @@ Install it with:
 pip install esptool
 ```
 
+Optional: erase the flash first.
+
+```
+esptool.py --chip esp32 --port <PORT> erase_flash
+```
+
 Then flash:
 
 ```
-esptool.py --chip esp32 --port COMx write_flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v13_merged_0x0.bin
+esptool.py --chip esp32 --port <PORT> --baud 921600 write_flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin
 ```
 
-Replace `COMx` with your port, for example `/dev/ttyUSB0` on Linux or macOS.
+Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0` on Linux or macOS.
 
 **Alternative for Windows: Espressif Flash Download Tool (GUI)**
 
-1. Choose ESP32.
-2. Add the bin at address `0x0`.
-3. Select the COM port.
-4. Click Start.
+1. Choose **ESP32**.
+2. Add the one v14 bin file at address `0x0`.
+3. Set SPI SPEED to **40 MHz** and SPI MODE to **DIO**.
+4. Select the COM port.
+5. Click Start.
 
-**SHA-256:** `229e22f736399030ae877c5295122349f576961b73db730c7a2a51bcb4d67be6`
+## Changelog
+
+### v14
+
+- Hamburger menu rows now respond to taps (fixed swapped X/Y in the default touch mapping, present since v9).
+- Holding the hamburger for 2.5 seconds opens Calibrate Touch.
+- Leprechaun speech bubble corners rounded (radius 5).
+
+### v13
+
+- While connected, the all-channel Wi-Fi scan interval is backed off from 8 seconds to 45 seconds. A scan never runs during a status fetch or a rejoin, and a scan is aborted after 10 seconds. This fixes the lockups and the "unavailable" fallback page.
+- Non-blocking HTTP with 2.5 second timeouts, running in its own task, and non-blocking reconnect.
+- A 20 second task watchdog restarts the board automatically if it hangs.
+- More reliable touch: a pressure check, the median of 5 samples, and a larger hamburger hit area.
+- A larger, redrawn 120x120 leprechaun with a three-leaf shamrock.
+
+## Planned
+
+- **v15:** add a neon red color option named **HZ Red** to the menu colors. Planned only, not built yet.
 
 ## Note
 
-Not tested on hardware by the builder.
+Not tested on hardware by the builder. Any preview images of this firmware are mockups, not photos of the real display.
