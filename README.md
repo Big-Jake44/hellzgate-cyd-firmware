@@ -1,9 +1,10 @@
-# Hellzgate CYD Display Firmware v15
+# Hellzgate CYD Display Firmware v16
 
-<img src="photos/Hellzgate_v15_HZ_Red_selected_mockup.png" alt="v15 HZ Red theme with color menu open (rendered mockup, not a hardware photo)" width="400">
-<img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme" width="400">
-<img src="photos/hellzgate_cyd_neon_pink_menu_open.jpg" alt="Color menu open, pink theme" width="400">
-*Rendered mockup of v15 with HZ Red selected, not a hardware photo.*
+<img src="photos/v16_master_mockup.png" alt="v16 main screen, HZ Red and default themes (rendered mockup, not a hardware photo)" width="400">
+<img src="photos/v16_rotate_cycle.png" alt="v16 Rotate cycle: landscape, portrait, landscape flipped, portrait flipped (rendered mockup, not a hardware photo)" width="400">
+<img src="photos/hellzgate_cyd_neon_green.jpg" alt="Hellzgate CYD on hardware, green theme (v15 and earlier)" width="400">
+
+*The two v16 images are rendered mockups, not hardware photos. The green photo shows an earlier version on real hardware.*
 
 ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display **ESP32-2432S028R (2USB variant)**, a 320x240 TFT with XPT2046 resistive touch.
 
@@ -12,47 +13,47 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 ## Features
 
 - Joins the Hellzgate Wi-Fi access point (`hellzgate`) as a station and shows the status from the AP (nodes 1-9).
-- Animated leprechaun sprite: 120x120, 13 expressions, a three-leaf shamrock on the hat. It can be dragged, and its position is saved.
-- Hamburger menu with color options and **Calibrate Touch**, a four-corner calibration saved to NVS and to the SD card (`/cyd_touch_cal.txt`).
+- Animated leprechaun sprite: 120x120, 13 expressions, with the **HZ logo** on his hat and **pulsing eyes**. In landscape he can be dragged, and his position is saved.
+- White text and lines on every screen. The color you pick in the menu themes the leprechaun's HZ logo and eyes.
+- Hamburger menu with the color options, **Rotate** and **Calibrate Touch**. The menu stays open until you tap the **X** in its upper-right corner.
+- **Rotate:** turns the screen 90° clockwise per tap, through all four orientations. The choice is saved.
+- Calibrate Touch: a four-corner calibration saved to NVS and to the SD card (`/cyd_touch_cal.txt`).
 - Evil-twin detection alerts flash for 15 seconds at most, then rest 5 minutes between flashes while the condition persists. Flock-only alerts rest 2.5 minutes. The cycle resets when the condition clears.
 - MAC/OUI device logging to the SD card.
 
-## Changes in v15
+## Changes in v16
 
-- **HZ Red:** a new neon red color option (RGB565 `0xF804`) in the hamburger color menu, right after Neon Blue and before Calibrate Touch. The menu now has 7 rows.
-- Saved color choices still map to the same colors.
-- Everything from v14 is included: the menu-tap X/Y fix, holding the hamburger for 2.5 seconds to open Calibrate Touch, and the rounded speech bubble corners.
-- Not tested on hardware yet.
-
-## Changes in v14
-
-- **Menu tap fix:** the hamburger menu rows now respond to taps. In v13 the menu opened, but tapping a row just closed it. The root cause was swapped X/Y in the default touch mapping, which had been there since v9.
-- **Calibrate Touch shortcut:** holding the hamburger for 2.5 seconds opens Calibrate Touch.
-- **Rounded speech bubble:** the leprechaun's speech bubble now has rounded corners (radius 5).
-
-Carried over from v13:
-
-- No hang when offline: scans run every 45 seconds while connected, HTTP runs in its own task, and a 20 second watchdog restarts the board if it hangs.
-- Median-filtered touch.
-- A larger 120x120 leprechaun with a three-leaf shamrock.
+- **New hat:** the leprechaun's hat sits 10 px lower (the brim is just above his ears), and the shamrock is replaced by the **HZ logo**.
+- **Theme colors on the leprechaun:**
+  - **HZ Red:** red HZ (RGB565 `0xF804`) and red eyes.
+  - **Every other color:** white HZ and green eyes.
+- **Pulsing eyes:** in every theme the eyes glow bright, dim to about 45%, and glow again in a smooth loop of about 1.4 seconds. A soft halo shows at the bright point. Only the small eye area is redrawn, so the screen doesn't flicker.
+- **Lower speech bubble:** the bubble sits just above the hat. Its size, text and rounded style are unchanged.
+- **White UI:** the header, status and GPS lines, node table, divider, footer and hamburger button are white in every theme. The menu labels keep their own colors.
+- **Sticky menu:** picking a color or Rotate applies it and leaves the menu open. The menu closes only when you tap the **X** box in its upper-right corner. Tapping outside the menu does nothing. **Calibrate Touch** closes the menu, because calibration uses the full screen.
+- **Rotate:** a new menu row between HZ Red and Calibrate Touch. Each tap turns the screen 90° clockwise: landscape, portrait, landscape flipped, portrait flipped, then back to landscape. Each screen saves its own orientation, so it comes back the same way after a reboot.
+- **Portrait layout:** all the info is at the top: the header, status lines and nodes 1-9. The leprechaun is pinned to the bottom, with a two-line footer and the hamburger beside him, and the menu pops up from the bottom. Landscape keeps the v15 layout.
+- **Touch follows the rotation.** Calibrate Touch always runs in landscape, and the screen then returns to your saved orientation. One calibration works for every orientation.
+- Menu order: Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue, HZ Red, Rotate, Calibrate Touch. Saved color choices still map to the same colors.
+- Networking, the status fetch, device sniffing and SD logging are unchanged from v15.
+- Not tested on hardware yet. If Rotate turns the picture counter-clockwise on your panel, see the note under Flashing.
 
 ## Flashing
 
-**Latest: v15**
+**Latest: v16**
 
-File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v15_merged_0x0.bin` (4,128,768 bytes)
+File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16_merged_0x0.bin` (4,128,768 bytes)
 
-**SHA-256:** `b3ecff4d50f1b46efe0de12f4e936003321e21267cbb776a0bb8714f218faab4`
+**SHA-256:** `c77bfbeb03238a212c56892b25b25c1f5e9bacc71c558d599ec494287fe62946`
 
-The v14 bin is still available below. Both are flashed at offset **0x0** with the same steps; use the v15 file name in place of the v14 one.
+This is a single merged image containing the bootloader, partition table, app and SPIFFS. Flash it at offset **0x0** on a **4 MB** flash, the same way as before.
 
-**Also available: v14**
+**Older versions, still available**
 
-File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin` (4,128,768 bytes)
+- v15: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v15_merged_0x0.bin` (4,128,768 bytes). SHA-256: `b3ecff4d50f1b46efe0de12f4e936003321e21267cbb776a0bb8714f218faab4`
+- v14: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin` (4,128,768 bytes). SHA-256: `ad8c9b37940071894b71838665754c2956e8565d8f1c46d25ce1d3817319b531`
 
-This is a single merged image (bootloader, partition table, app, and SPIFFS). Flash it at offset **0x0** on a **4 MB** flash.
-
-**SHA-256:** `ad8c9b37940071894b71838665754c2956e8565d8f1c46d25ce1d3817319b531`
+All of them are flashed at offset **0x0** with the same steps. To flash an older one, use its file name in place of the v16 one.
 
 **Recommended: esptool.py**
 
@@ -62,7 +63,7 @@ Install it with:
 pip install esptool
 ```
 
-Optional: erase the flash first.
+Optional: erase the flash first. This also clears the saved color, sprite position, rotation and calibration.
 
 ```
 esptool.py --chip esp32 --port <PORT> erase_flash
@@ -71,7 +72,7 @@ esptool.py --chip esp32 --port <PORT> erase_flash
 Then flash:
 
 ```
-esptool.py --chip esp32 --port <PORT> --baud 921600 write_flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v14_merged_0x0.bin
+esptool.py --chip esp32 --port <PORT> --baud 921600 write_flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16_merged_0x0.bin
 ```
 
 Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0` on Linux or macOS.
@@ -79,12 +80,26 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 **Alternative for Windows: Espressif Flash Download Tool (GUI)**
 
 1. Choose **ESP32**.
-2. Add the one v14 bin file at address `0x0`.
+2. Add the one v16 bin file at address `0x0`.
 3. Set SPI SPEED to **40 MHz** and SPI MODE to **DIO**.
 4. Select the COM port.
 5. Click Start.
 
+**If Rotate turns the wrong way:** each tap is meant to turn the picture clockwise. If it turns counter-clockwise on your panel, the source has a one-line switch, `#define HZ_ROTATE_CCW_PANEL 1`, which needs a rebuild. Touch follows the switch automatically.
+
 ## Changelog
+
+### v16
+
+- Leprechaun hat lowered 10 px, with the HZ logo in place of the shamrock.
+- HZ Red theme: red HZ (`0xF804`) and red eyes. Other themes: white HZ and green eyes.
+- Eyes pulse with a smooth glow and dim cycle of about 1.4 seconds in every theme.
+- Speech bubble moved down to just above the hat.
+- White text and lines throughout the UI. The theme now colors the leprechaun.
+- The menu stays open after a selection and closes only with the X in its upper-right corner. Calibrate Touch closes it.
+- New Rotate option: 90° clockwise per tap through four orientations, saved across reboots, with a portrait layout that keeps the leprechaun and menu at the bottom.
+- Touch remapped for each orientation. Calibration runs in landscape.
+- Not tested on hardware yet.
 
 ### v15
 
@@ -110,6 +125,8 @@ Replace `<PORT>` with your port, for example `COM5` on Windows or `/dev/ttyUSB0`
 ## Planned
 
 - **v15:** add a neon red color option named **HZ Red** to the menu colors. **Built** in v15.
+- **v16:** HZ hat, pulsing eyes, white UI, sticky menu and Rotate. **Built** in v16.
+- **Later:** adapt the firmware to other screen sizes. The target size is still to be decided.
 
 ## Note
 
