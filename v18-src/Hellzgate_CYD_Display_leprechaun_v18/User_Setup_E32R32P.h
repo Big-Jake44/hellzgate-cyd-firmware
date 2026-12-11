@@ -15,8 +15,8 @@
 #define TFT_HEIGHT 320
 // No CGRAM_OFFSET: a 240x320 ST7789 panel uses the whole 240x320 GRAM (offsets are only for 135x240, 240x280, 170x320 ...).
 
-// Colour order: RGB. 2026-12-09: Big tested the real board with BGR and the colours were reversed -> RGB (MADCTL bit 3 clear).
-#define TFT_RGB_ORDER TFT_RGB
+// Colour order: BGR (v18-rgb-bg 2026-12-11 flip; was TFT_RGB since 2026-12-09 -> MADCTL bit 3 now SET).
+#define TFT_RGB_ORDER TFT_BGR
 // Inversion: ON. 2026-12-09: Big tested the real board with inversion off and the colours were reversed -> inversion ON, matching the
 // vendor init (ST7789P3_Init.txt sends INVON 0x21). TFT_eSPI's ST7789 init sends INVON; the sketch re-applies the option right after
 // tft.init() (see hzApplyPanelOptions() in the .ino). A runtime BOOT-key "display check" can flip both.

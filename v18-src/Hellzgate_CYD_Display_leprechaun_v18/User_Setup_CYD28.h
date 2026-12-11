@@ -16,6 +16,9 @@
 #define TFT_DC    2
 #define TFT_RST  -1
 #define TFT_BL   21
+// v18-rgb-bg 2026-12-11: colour-order flip. Was: no TFT_RGB_ORDER (TFT_eSPI default = BGR, MADCTL bit 0x08 set).
+// TFT_eSPI 2.5.43 ILI9341_Rotation.h writes TFT_MAD_COLOR_ORDER (ILI9341_2_DRIVER has no separate rotation file) -> now 0x08 clear.
+#define TFT_RGB_ORDER TFT_RGB
 #define TFT_BACKLIGHT_ON HIGH
 #define LOAD_GLCD
 #define LOAD_FONT2

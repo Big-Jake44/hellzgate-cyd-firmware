@@ -30,12 +30,13 @@ Source, build script and notes: [v18-src/](v18-src/) (see [v18-src/README_v18.md
 - **Colors menu:** Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue, HZ Red (0xF804), White, < Back.
 - **Battery icon** directly left of the hamburger button.
 - **Deep Sleep:** the character shows "To wake, tap 3 times" for 3 seconds, then the screen goes dark. Tap the screen three times to wake it: the first tap wakes the chip with the screen still off, and two more taps within 1.5 s bring the UI back.
+- **Hell's Gate circuit-board background (subtle-dim):** palette gamma 0.90 x 0.60, mean luminance 9.3 / 255, max 84.8 / 255 (down from 17.5 / 148.1), pure black void kept at 69.9%. Color order: TFT_RGB on the 2.8" ILI9341, TFT_BGR on the 3.2" ST7789. Renders: [menu + Character select](photos/render_v18_menu_characters.png), [2.8"](photos/render_v18_rgb_bg_subtle_2p8_ILI9341.png), [3.2"](photos/render_v18_rgb_bg_subtle_3p2_ST7789.png).
 - Screen dimmer (5% steps, 20-100%), Refresh, Reset, Rotate and Calibrate Touch as in v17. No spam or evil-twin menu options.
 
 | Board | Bin | SHA-256 |
 |---|---|---|
-| 2.8" CYD ESP32-2432S028R | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin | 2d913474082c1d399f7c7130f68d57942e308e75e5b5d9799d374efa6ecd43d3 |
-| 3.2" ESP32-E E32R32P | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin | 72e7d09db75a18b1c3edd2eb0fb9a49724fcd88eb512cbb00d4918495a4570f0 |
+| 2.8" CYD ESP32-2432S028R | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin | 56de0bffbd39ceca7460add3e0a1e83de600dc991367e13377f80ae38d2ffad2 |
+| 3.2" ESP32-E E32R32P | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin | d86d860fc6996cc0a7646746f706f1323bf29bf0cc65d37387d097357c3786c9 |
 
 ## Changes in v16.1
 

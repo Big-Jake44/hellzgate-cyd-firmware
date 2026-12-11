@@ -136,6 +136,7 @@
 #include "leprechaun_sprite.h"
 #include "touch_logic.h"
 #include "v18_sprites.h"     // v18 characters + menu thumbnails (generated)
+#include "v18_bg.h"          // v18-bg: Hell's Gate circuit board background (generated, 256-color RGB565 LUT + 1 B/px)
 #include <esp_sleep.h>
 #include <driver/gpio.h>
 
@@ -166,10 +167,52 @@ enum Mood { MOOD_IDLE, MOOD_CURIOUS, MOOD_EXCITED, MOOD_ALARM, MOOD_DEFEND };
 struct ScanAp { String ssid; uint8_t bssid[6]; };
 
 
-// Background stays black. Text color is one of seven presets (HZ Red added in v15, WHITE in v16.1),
+// v18-bg: the screen background is the Hell's Gate circuit board (v18_bg.h, drawBgFull / drawBgRect). COL_BG stays
+// black and is only used INSIDE the open menu panel (solid black like the mockups). Text color is one of seven presets (HZ Red added in v15, WHITE in v16.1),
 // chosen from the touchscreen color menu. Default is neon green.
 uint16_t COL_BG = 0x0000;
 uint16_t COL_FG = 0x3FE2;
+
+// ---- v18-bg: Hell's Gate circuit board background --------------------------------------------------------
+// Source /workspace/cyd-punk/bg_hellsgate_v6_silk_lowerleft_320x240.png (the background of the menu-v18 mockups).
+// Stored as V18_BG_PAL[256] RGB565 (native uint16 values, the same form fillRect() takes) + V18_BG_IDX[320*240].
+// Landscape (320x240): 1:1. Portrait (240x320): image columns 0..239 (left part, keeps the lower-left silkscreen);
+// screen rows 80..319 are image rows 0..239 and screen rows 0..79 mirror image rows 79..0 (traces stay continuous
+// at the seam, no upside-down lettering), so no read ever leaves the array.
+// Byte order: TFT_eSPI 2.5.43 pushColors(data, len, swap=true) sets _swapBytes and goes through
+// pushSwapBytePixels() (DAT8TO32: high byte first on the wire), exactly like fillRect()/pushBlock(), which send
+// (color<<8 | color>>8). So the native RGB565 values in lineBuf reach the panel in the same order as fillRect colors.
+static inline int bgSrcRow(int sy, bool portrait) { return portrait ? (sy < 80 ? 79 - sy : sy - 80) : sy; }
+static inline uint16_t bgPixel(int x, int y) {          // background color at screen pixel (x, y), current rotation
+  const bool portrait = tft.width() < tft.height();
+  int sx = x;
+  if (sx < 0) sx = 0; if (sx > V18_BG_W - 1) sx = V18_BG_W - 1;
+  int sy = bgSrcRow(y < 0 ? 0 : y, portrait); if (sy > V18_BG_H - 1) sy = V18_BG_H - 1; if (sy < 0) sy = 0;
+  return V18_BG_PAL[V18_BG_IDX[sy * V18_BG_W + sx]];
+}
+// Same as drawBgRect() but for callers that already hold tft.startWrite().
+static void drawBgRectTx(int x, int y, int w, int h) {
+  const int W = tft.width(), H = tft.height();
+  if (x < 0) { w += x; x = 0; }
+  if (y < 0) { h += y; y = 0; }
+  if (x + w > W) w = W - x;
+  if (y + h > H) h = H - y;
+  if (w <= 0 || h <= 0) return;
+  const bool portrait = W < H;
+  static uint16_t lineBuf[V18_BG_W];
+  tft.setAddrWindow(x, y, w, h);
+  for (int yy = y; yy < y + h; yy++) {
+    const uint8_t* src = V18_BG_IDX + bgSrcRow(yy, portrait) * V18_BG_W + x;
+    for (int i = 0; i < w; i++) lineBuf[i] = V18_BG_PAL[src[i]];
+    tft.pushColors(lineBuf, (uint32_t)w, true);
+  }
+}
+void drawBgRect(int x, int y, int w, int h) {   // restore the circuit board behind a screen rectangle
+  tft.startWrite();
+  drawBgRectTx(x, y, w, h);
+  tft.endWrite();
+}
+void drawBgFull() { drawBgRect(0, 0, tft.width(), tft.height()); }
 
 // XPT2046 touch pins. CYD: own SPI pins, bit-banged. E32R32P: shares the LCD bus (13/12/14), so the shared-bus
 // build never touches T_CLK/T_MOSI/T_MISO and reads the controller through TFT_eSPI (TOUCH_CS in the setup file).
@@ -582,7 +625,7 @@ void drawBattery() {
 
 void drawColorButton() {
   if (menuOpen || calibrating) return;
-  tft.fillRect(HAM_X - 2, HAM_Y - 1, HAM_W + 4, HAM_H + 2, COL_BG);
+  drawBgRect(HAM_X - 2, HAM_Y - 1, HAM_W + 4, HAM_H + 2);   // v18-bg
   tft.drawRoundRect(HAM_X, HAM_Y, HAM_W, HAM_H, 2, COL_FG);
   for (int i = 0; i < 3; i++) {
     tft.fillRect(HAM_X + 5, HAM_Y + 3 + i * 4, HAM_W - 10, 2, COL_FG);
@@ -823,7 +866,7 @@ void applyLayout() {
 }
 
 void clearScreen() {
-  tft.fillScreen(COL_BG);
+  drawBgFull();                 // v18-bg: circuit board instead of fillScreen(COL_BG)
   lepDrawn = false;
   v18Drawn = false;
 }
@@ -870,7 +913,7 @@ void drawCalPrompt(const char* msg) {
   tft.setTextFont(2);
   tft.setTextSize(1);
   tft.setTextDatum(TC_DATUM);
-  tft.setTextColor(COL_FG, COL_BG);
+  tft.setTextColor(COL_FG);   // v18-bg: transparent over the board
   tft.drawString(msg, 160, 108);
   tft.setTextDatum(TL_DATUM);
   if (calStep >= 1 && calStep <= 4) drawCross(CAL_TX[calStep - 1], CAL_TY[calStep - 1]);
@@ -1472,7 +1515,7 @@ void drawEyeBox(int frameIndex, int x, int y, int level) {
       if (idx == LEP_EYE_IDX) c = eyeC;
       else if (idx == LEP_EYE_HI_IDX) c = eyeHiC;
       else {
-        c = lepIsHz(px, py) ? lepHzColor : LEP_PAL[idx];
+        c = lepIsHz(px, py) ? lepHzColor : (idx == 0 ? bgPixel(x + px, y + py) : LEP_PAL[idx]);   // v18-bg
         if (level > 0) {
           int best = 99;
           for (int dy = -2; dy <= 2; dy++) {
@@ -1512,7 +1555,8 @@ void drawLeprechaun(int frameIndex, int x, int y, int scale) {
         else key = lepIdx(data, px, py);
       }
       if (key != runKey) {
-        if (runKey >= 0 && runKey != 17) {
+        if (runKey == 0) drawBgRectTx(x + runStart, y + py, px - runStart, 1);   // v18-bg: index 0 = background
+        else if (runKey > 0 && runKey != 17) {
           tft.fillRect(x + runStart, y + py, px - runStart, 1, runKey == 16 ? lepHzColor : LEP_PAL[runKey]);
         }
         runStart = px;
@@ -1615,9 +1659,9 @@ void drawV18Character() {
   }
   // mood label: the 144 px slot covers the v17 spot, so it sits left of the slot (landscape) / beside it (portrait)
   const int mx = isPortrait() ? 146 : 4, my = isPortrait() ? 259 : 221;
-  tft.fillRect(mx - 2, my - 1, isPortrait() ? 92 : 110, 10, COL_BG);
+  drawBgRect(mx - 2, my - 1, isPortrait() ? 92 : 110, 10);   // v18-bg
   tft.setTextFont(1); tft.setTextSize(1); tft.setTextDatum(TL_DATUM);
-  tft.setTextColor(COL_FG, COL_BG);
+  tft.setTextColor(COL_FG);                                  // transparent text over the board
   tft.setCursor(mx, my);
   if (mood != MOOD_IDLE && millis() <= moodUntil) tft.print(moodLabel);
 }
@@ -1644,21 +1688,21 @@ void drawCharacter() {
     if (x - 2 < clearX) { clearW += clearX - (x - 2); clearX = x - 2; }
     if (x + LEP_W * scale + 2 > clearX + clearW) clearW = (x + LEP_W * scale + 2) - clearX;
     const int stripTop = bubbleY + BUBBLE_H - 5;
-    if (sprTop > stripTop) tft.fillRect(clearX, stripTop, clearW, sprTop - stripTop, COL_BG);
-    if (x > clearX) tft.fillRect(clearX, sprTop, x - clearX, sprBottom - sprTop, COL_BG);
+    if (sprTop > stripTop) drawBgRect(clearX, stripTop, clearW, sprTop - stripTop);   // v18-bg
+    if (x > clearX) drawBgRect(clearX, sprTop, x - clearX, sprBottom - sprTop);
     int rightX = x + LEP_W * scale;
-    if (clearX + clearW > rightX) tft.fillRect(rightX, sprTop, clearX + clearW - rightX, sprBottom - sprTop, COL_BG);
+    if (clearX + clearW > rightX) drawBgRect(rightX, sprTop, clearX + clearW - rightX, sprBottom - sprTop);
   }
-  if (hop > 0) tft.fillRect(x + LEP_COL0, sprTop + LEP_H * scale, LEP_COL1 - LEP_COL0 + 1, hop * scale, COL_BG);
+  if (hop > 0) drawBgRect(x + LEP_COL0, sprTop + LEP_H * scale, LEP_COL1 - LEP_COL0 + 1, hop * scale);   // v18-bg
   // mood label: landscape below the sprite left of the hamburger; portrait above the footer
   const int moodX = isPortrait() ? 106 : 204, moodY = isPortrait() ? 281 : 225;
-  if (isPortrait()) tft.fillRect(104, 279, 78, 11, COL_BG);
-  else tft.fillRect(198, 222, 62, 12, COL_BG);
+  if (isPortrait()) drawBgRect(104, 279, 78, 11);   // v18-bg
+  else drawBgRect(198, 222, 62, 12);
   drawLeprechaun(frameIndex, x, sprTop, scale);
   drawSpeechBubble(bubbleX, bubbleY, "I'm the", "leprechaun");   // after the sprite, so no blit can cover it
   tft.setTextFont(1);
   tft.setTextSize(1);
-  tft.setTextColor(COL_FG, COL_BG);
+  tft.setTextColor(COL_FG);     // v18-bg: transparent text (rect restored above)
   tft.setCursor(moodX, moodY);
   if (mood != MOOD_IDLE && millis() <= moodUntil) tft.print(moodLabel);
 }
@@ -1982,7 +2026,7 @@ void drawStatus(const String& msg) {
   if (menuOpen || calibrating) { shownKind = SHOWN_STATUS; shownText = msg; return; }
   clearScreen();
   tft.setTextWrap(true, false);
-  tft.setTextColor(COL_FG, COL_BG);
+  tft.setTextColor(COL_FG);   // v18-bg: transparent over the board
   tft.setTextFont(2); tft.setTextSize(1);
   tft.setCursor(4, 4);
   tft.println("HELLZGATE CYD");
@@ -2032,7 +2076,7 @@ bool drawStatusJson(const String& j) {
   if (jFind(j, "nodes", 0, -1) < 0 || jFind(j, "counts", 0, -1) < 0) return false;
 
   clearScreen();
-  tft.setTextColor(COL_FG, COL_BG);
+  tft.setTextColor(COL_FG);   // v18-bg: transparent over the board
   tft.setTextWrap(false, false);
   const bool portrait = isPortrait();
 
@@ -2147,7 +2191,7 @@ bool drawStatusJson(const String& j) {
 void drawFallbackText(const String& text) {
   if (menuOpen || calibrating) { shownKind = SHOWN_FALLBACK; shownText = text; return; }
   clearScreen();
-  tft.setTextColor(COL_FG, COL_BG);
+  tft.setTextColor(COL_FG);   // v18-bg: transparent over the board
   tft.setTextFont(1); tft.setTextSize(1);
   tft.setTextWrap(true);
   tft.setCursor(0, 0);

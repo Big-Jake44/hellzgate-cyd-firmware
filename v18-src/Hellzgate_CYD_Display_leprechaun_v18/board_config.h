@@ -53,7 +53,7 @@
   #define HZ_SD_CS                 5
   #define HZ_PANEL_RUNTIME_OPTS    1      // invert + BGR can be flipped with the BOOT key (stored in NVS)
   #define HZ_DEF_INVERT            1      // 2026-12-09: Big's real-board test: inversion OFF gave reversed colours -> ON (vendor init sends INVON)
-  #define HZ_DEF_BGR               0      // 2026-12-09: Big's real-board test: BGR gave reversed colours -> RGB (TFT_RGB_ORDER TFT_RGB in the setup file)
+  #define HZ_DEF_BGR               1      // v18-rgb-bg 2026-12-11: flipped to BGR (was 0/RGB since 2026-12-09); must match TFT_RGB_ORDER TFT_BGR in User_Setup_E32R32P.h
   #define HZ_AUTOCAL_FIRST_BOOT    1      // raw touch->screen mapping of this panel is unknown: calibrate on first boot
   #define HZ_HAS_BOOT_CHECK        1      // hold BOOT (IO0) 3 s while running -> "display check" screen
   #define HZ_PARK_UNUSED_PINS      1      // RGB LED off (IO22/16/17 high), audio amplifier off (IO4 high)
