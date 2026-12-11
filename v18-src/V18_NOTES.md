@@ -206,3 +206,9 @@ Filed Dec 10, 2026 from Big's call. These are notes only: no build or code chang
   - 3.2" ESP32-E: Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin, sha256 72e7d09db75a18b1c3edd2eb0fb9a49724fcd88eb512cbb00d4918495a4570f0
 - **Host tests:** /workspace/cyd-v18/sim/touch_sim_v18.c checks every tap zone of all 3 menu levels, the dimmer, X and back in landscape and portrait: SIM PASSED. A sprite decode check rebuilt all 3 sprites from v18_sprites.h, with max error 4/255 per channel (RGB565 rounding) and an exact alpha match.
 - **Repo:** https://github.com/Big-Jake44/hellzgate-cyd-firmware (folder v18-src/, README.md v18 section).
+- **Pushed (Dec 11, 12:0x AM):** main of Big-Jake44/hellzgate-cyd-firmware, via the GitHub connector (no git/gh login on the box), in 3 commits, no force push:
+  - 68ff5cc306c94cac3225c860f6fd385b002bfc97 (sketch, build script, tools, sim, notes, README.md v18 section): https://github.com/Big-Jake44/hellzgate-cyd-firmware/commit/68ff5cc306c94cac3225c860f6fd385b002bfc97
+  - f497b2f8c59733037c134f1b478aaae141bed8db (v18_sprites.h)
+  - 0dcd27732b68a9d5fd3d8a035bfba363e0626c1f (leprechaun_sprite.h, the unchanged v17 sprite)
+  - Source: https://github.com/Big-Jake44/hellzgate-cyd-firmware/tree/main/v18-src
+- **Bins NOT in the repo yet:** the connector only takes text files, so the two 4 MB merged bins could not be committed. They are staged in /workspace/cyd-v18/upload-v18/ (bins, SHA256SUMS.txt, FLASHING_GUIDE.txt) for a web upload to the repo root or a v18 release, the way v16.1 and v17 went up.
