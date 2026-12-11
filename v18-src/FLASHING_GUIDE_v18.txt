@@ -1,0 +1,27 @@
+HELLZGATE CYD FIRMWARE v18 - HARDWARE TEST KIT (built Dec 10, 2026)
+This is a test build. Your v16.1 / v17 bins are unchanged, so you can flash back if v18 misbehaves.
+
+WHICH BIN GOES ON WHICH BOARD
+  2.8" CYD (ESP32-2432S028R, ILI9341 screen):
+    Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin
+  3.2" ESP32-E board (ST7789 screen, 240x320, resistive touch):
+    Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin
+  Do not swap them.
+
+FLASH SETTINGS (same as v16.1 / v17)
+  Address 0x0 (merged image), 4 MB flash, DIO, chip ESP32.
+  esptool.py --chip esp32 --port COM5 --baud 460800 write_flash 0x0 <bin file>
+  or the Espressif Flash Download Tool / https://espressif.github.io/esptool-js/ at offset 0x0.
+
+CHECK THE FILE (optional): compare with SHA256SUMS.txt
+  Windows: certutil -hashfile <bin file> SHA256     Mac/Linux: shasum -a 256 <bin file>
+
+AFTER FLASHING - WHAT TO TEST
+  - Punk shows by default. Hamburger: Colors, Refresh, Reset, Rotate, Calibrate Touch, Deep Sleep, Character.
+  - Character: Punk / The Leprechaun / Evil Leprechaun / Night Raven (NEW). Does the pick stick after a power cycle?
+  - Colors: Punk's mohawk + eyes, Evil's HZ + eyes, Night Raven's eyes follow the color (try HZ Red).
+  - Battery icon sits just left of the hamburger.
+  - Dimmer "-" / "+" in 5% steps, 20% to 100%.
+  - Deep Sleep: bubble "To wake, tap 3 times" for 3 s, screen goes dark. Tap 3 times quickly -> UI returns.
+    One or two taps -> it should stay dark. If you see "Sleep off: no wake pin", the touch IRQ pin is not usable on that board.
+  - Menu taps in all four rotations on both boards.

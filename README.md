@@ -21,6 +21,22 @@ ESP32 firmware for the Hellzgate CYD display, built for the Cheap Yellow Display
 - Evil-twin detection alerts flash for 15 seconds at most, then rest 5 minutes between flashes while the condition persists. Flock-only alerts rest 2.5 minutes. The cycle resets when the condition clears.
 - MAC/OUI device logging to the SD card.
 
+## Changes in v18 (hardware-test build, not tested on hardware yet)
+
+Source, build script and notes: [v18-src/](v18-src/) (see [v18-src/README_v18.md](v18-src/README_v18.md)). One sketch builds both the 2.8" CYD (ILI9341_2) and the 3.2" ESP32-E (ST7789). Flash the merged image for your board at **0x0**.
+
+- **New hamburger menu:** right-side panel with the dimmer "-  NN%  +" and the X in its header. Top level: Colors >, Refresh, Reset, Rotate, Calibrate Touch, Deep Sleep, Character >.
+- **Character menu:** Punk (default; mohawk and eyes follow the menu color), The Leprechaun (v17 sprite, unchanged), Evil Leprechaun (small ears; HZ and eyes follow the color), Night Raven (NEW, pending a keep-or-drop decision). The choice is saved.
+- **Colors menu:** Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue, HZ Red (0xF804), White, < Back.
+- **Battery icon** directly left of the hamburger button.
+- **Deep Sleep:** the character shows "To wake, tap 3 times" for 3 seconds, then the screen goes dark. Tap the screen three times to wake it: the first tap wakes the chip with the screen still off, and two more taps within 1.5 s bring the UI back.
+- Screen dimmer (5% steps, 20-100%), Refresh, Reset, Rotate and Calibrate Touch as in v17. No spam or evil-twin menu options.
+
+| Board | Bin | SHA-256 |
+|---|---|---|
+| 2.8" CYD ESP32-2432S028R | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin | 2d913474082c1d399f7c7130f68d57942e308e75e5b5d9799d374efa6ecd43d3 |
+| 3.2" ESP32-E E32R32P | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v18_merged_0x0.bin | 72e7d09db75a18b1c3edd2eb0fb9a49724fcd88eb512cbb00d4918495a4570f0 |
+
 ## Changes in v16.1
 
 - **Font follows the menu color.** In v16 the text and lines were forced white in every theme. Now the header, status and GPS lines, node table, divider, footer, hamburger button, menu frame, X, the Rotate and Calibrate Touch labels and the calibration screens all use the color selected in the menu: Neon Green gives green text, Neon Orange orange, and so on, and HZ Red gives HZ Red text.
