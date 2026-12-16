@@ -1,4 +1,54 @@
-# Hellzgate CYD Display Firmware v16.1
+# Hellzgate CYD Display Firmware v19
+
+<img src="photos/render_v19_punk_landscape_neon_pink_x3.png" alt="v19 landscape, Punk, Neon Pink theme (render from the firmware drawing code, not a hardware photo)" width="400">
+<img src="photos/render_v19_original_leprechaun_landscape_neon_green_x3.png" alt="v19 landscape, Original Leprechaun, Neon Green theme (render from the firmware drawing code, not a hardware photo)" width="400">
+<img src="photos/render_v19_evil_leprechaun_portrait_hz_red_x3.png" alt="v19 portrait, Evil Leprechaun, HZ Red theme (render from the firmware drawing code, not a hardware photo)" width="300">
+<img src="photos/render_v19_night_raven_portrait_neon_purple_x3.png" alt="v19 portrait, Night Raven, Neon Purple theme (render from the firmware drawing code, not a hardware photo)" width="300">
+
+*The four v19 images are renders produced by the firmware's own drawing code (host render test), not hardware photos. They are enlarged 3x.*
+
+**Latest version: v19** (December 16, 2026). Tested on hardware by Big. Release: [Hellzgate CYD Firmware v19](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.0). Source, build script and notes: [v19-src/](v19-src/).
+
+## Changes in v19
+
+v19 builds on v18.1. One sketch builds both the 2.8" CYD (ILI9341_2) and the 3.2" ESP32-E (ST7789).
+
+- **Speech bubble removed** for every character (Punk, Original Leprechaun, Evil Leprechaun, Night Raven). The Deep Sleep "To wake, tap 3 times" notice still uses the bubble box.
+- **Bold title:** the "HELLZGATE C5" title at the top left is bold.
+- **Dimmed background:** the same Hell's Gate circuit-board background, same colors, at 0.55 brightness with a subtle per-theme tint, so the text is easier to read. The info text keeps its brightness.
+- **Text outline:** a slight 1 px black outline around the lettering so it stands out against the background.
+- **Per-character themes:** picking a character applies and saves its theme: Punk Neon Pink, Original Leprechaun Neon Green, Evil Leprechaun HZ Red, Night Raven Neon Purple. The Colors menu still overrides it afterwards, and that choice is saved.
+- **Silver ALL CAPS labels, theme-colored values:** the info row labels are silver, all caps and spelled out in full (ERR becomes ERROR; AP stays AP). Values stay in the theme color. New labels: MODE on the scan mode, RUNTIME before the session time, ROWS before the row count, SATELLITES before the number, and TOTAL SEEN.
+- **REC always Neon Green** (RGB 0x39, 0xFF, 0x14) regardless of theme. STOP and the other values follow the theme.
+- **RUN row:** one line in landscape. In portrait it splits into "RUN <name> REC/STOP" and "RUNTIME <time> ROWS <count>".
+- **Full node table on the right:** ID / STATE / RECORDS / LOST, up to 9 rows, with NODES UP and SOURCE under it.
+- **Character bottom-left at native 1:1** in both orientations (portrait is no longer 2/3 scale). The leprechaun is pinned there too, so it can no longer be dragged.
+- **Both orientations:** all v19 screen changes work in portrait and landscape.
+- Status screen drawing moved into `v19_draw.h`. Each changed line is recomposed in one pass (background, character, outline, text), so there is no clear and no flash on updates.
+
+| Board | Bin | SHA-256 |
+|---|---|---|
+| 2.8" CYD ESP32-2432S028R (ILI9341) | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v19_merged_0x0.bin | 40080b71a5aedcbbece37787b93d736718b1802cfd684abd28ac41ca6fdabb76 |
+| 3.2" ESP32-E E32R32P (ST7789) | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v19_merged_0x0.bin | c2df5220569d7214215d19e5bac547bef5754aac6dfc04101ff5328879d1bee9 |
+
+Each bin is 4,128,768 bytes and is a single merged image (bootloader, partition table, app and SPIFFS). Flash it at offset **0x0** on a **4 MB** flash. The bins are attached individually to the [v19 release](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.0); no zip is shipped.
+
+**Flash v19** (on Windows use `py -m esptool`; replace `COM5` with your port):
+
+```
+py -m esptool --chip esp32 --port COM5 --baud 921600 write-flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v19_merged_0x0.bin
+```
+
+```
+py -m esptool --chip esp32 --port COM5 --baud 921600 write-flash 0x0 Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v19_merged_0x0.bin
+```
+
+Known issues carried over (not fixed in v19): the brief "not connected" flash every few seconds, and the brief garbled full-screen glyph flash while connected.
+
+---
+
+## Earlier versions
+
 
 <img src="photos/v16_master_mockup.png" alt="v16 main screen (v16 white-text mockup), HZ Red and default themes (rendered mockup, not a hardware photo)" width="400">
 <img src="photos/v16_rotate_cycle.png" alt="v16 Rotate cycle: landscape, portrait, landscape flipped, portrait flipped (rendered mockup, not a hardware photo)" width="400">
@@ -65,7 +115,9 @@ Source, build script and notes: [v18-src/](v18-src/) (see [v18-src/README_v18.md
 
 ## Flashing
 
-**Latest: v16.1**
+**Latest: v19** (see [Changes in v19](#changes-in-v19) at the top for the v19 bins and flash commands)
+
+**v16.1** (older version)
 
 File: `Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v16.1_merged_0x0.bin` (4,128,768 bytes)
 
