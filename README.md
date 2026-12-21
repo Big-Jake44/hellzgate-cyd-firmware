@@ -1,4 +1,61 @@
-# Hellzgate CYD Display Firmware v19
+# Hellzgate CYD Display Firmware v19.1
+
+<img src="photos/v19_1_evil_santa_portrait_red_native.png" alt="v19.1 portrait, Evil Santa Claus, HZ Red theme: white angled HZ on the hat, red glowing eyes (render from the firmware drawing code, not a hardware photo)" width="240">
+<img src="photos/v19_1_evil_santa_landscape_red_native.png" alt="v19.1 landscape, Evil Santa Claus, HZ Red theme, with NODES UP stacked above SOURCE (render from the firmware drawing code, not a hardware photo)" width="320">
+<img src="photos/v19_1_punk_devil_horns_portrait_pink_native.png" alt="v19.1 portrait, Punk with raised skeletal devil-horns left arm, Neon Pink theme (render from the firmware drawing code, not a hardware photo)" width="240">
+<img src="photos/v19_1_punk_devil_horns_landscape_pink_native.png" alt="v19.1 landscape, Punk with raised skeletal devil-horns left arm, Neon Pink theme (render from the firmware drawing code, not a hardware photo)" width="320">
+
+<img src="photos/v19_1_evil_santa_hat_face_closeup_x6.png" alt="v19.1 Evil Santa hat and face close-up in all 7 themes; in HZ Red the HZ is white and the eyes are red (6x render)" width="900">
+
+<img src="photos/v19_1_punk_devil_horns_single_x8.png" alt="v19.1 Punk close-up, Neon Pink, 8x: raised left arm with skeletal devil-horns hand, joined to the jacket shoulder and triceps (render)" width="460">
+
+*The v19.1 images are renders produced by the firmware's own drawing code (host render test), not hardware photos.*
+
+**Latest version: v19.1** (December 21, 2026). Tested on hardware by Big. Release: [Hellzgate CYD Firmware v19.1](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.1). Source, build script and checksums: [v19.1-src/](v19.1-src/).
+
+## Changes in v19.1
+
+v19.1 builds on v19. One sketch builds both the 2.8" CYD (ILI9341_2) and the 3.2" ESP32-E (ST7789).
+
+- **New 5th character: Evil Santa Claus.** Pick him in the Character menu. He has a red Santa hat with a bold, angled HellzGate-style `HZ`, and evil glowing eyes.
+- **Evil Santa's theme:** picking him applies and saves Neon Blue. The Colors menu still overrides it afterwards.
+- **Hat `HZ` and eyes follow the theme color** in Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue and White.
+- **In HZ Red, the hat `HZ` is white** so it stands out on the red hat, while his eyes stay glowing HZ Red.
+- **Punk throws the devil horns:** Punk's left arm (on the viewer's right) is raised high in his studded leather sleeve, with a shaded skeletal hand giving the rock-and-roll devil-horns sign (index and pinky up, thumb tucked across the curled fingers). Punk's body is scaled to 85% so the arm and hand are in proportion, and the raised arm joins his jacket solidly at the shoulder, armpit and triceps. His mohawk and eyes still follow all 7 themes.
+- **Landscape footer stacked:** in landscape, `NODES UP 9/9` now sits above `SOURCE /api/status`, both right-aligned under the node table like portrait. This leaves room beside the character for Punk's raised arm. The landscape mood label moved down below the stacked `SOURCE` line.
+- The version string is `v19.1`.
+
+| Board | Bin | Size | SHA-256 |
+|---|---|---|---|
+| 2.8" CYD ESP32-2432S028R (ILI9341_2) | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin | 4,128,768 bytes | fe5b726db81d468dd85ee1fa371afae07c61dc6abc75223d3be53cbd3e84a490 |
+| 3.2" ESP32-E E32R32P (ST7789) | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin | 4,128,768 bytes | 0fc28edabb56b1743fad089785e10988702d43f81c46e85252d7b2b85d34e3d9 |
+
+Each bin is 4,128,768 bytes and is a single merged image (bootloader, partition table, app and SPIFFS). Flash it at offset **0x0** on a **4 MB** flash. The bins are attached individually to the [v19.1 release](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.1); no zip is shipped.
+
+**Flash v19.1** (on Windows use `py -m esptool`; replace `COM5` with your port):
+
+```
+py -m esptool --chip esp32 --port COM5 --baud 921600 write-flash 0x0 Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin
+```
+
+```
+py -m esptool --chip esp32 --port COM5 --baud 921600 write-flash 0x0 Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin
+```
+
+Or put [Flash_Hellzgate_CYD_v19_1.ps1](Flash_Hellzgate_CYD_v19_1.ps1) in the same folder as the v19.1 bin(s) and run it in PowerShell. It picks the board (or asks if both bins are there) and flashes at 0x0, auto-detecting the COM port:
+
+```
+powershell -ExecutionPolicy Bypass -File .\Flash_Hellzgate_CYD_v19_1.ps1
+```
+
+Check a download with `Get-FileHash -Algorithm SHA256 <bin file>` and compare it with the table above or [v19.1-src/SHA256SUMS_v19_1.txt](v19.1-src/SHA256SUMS_v19_1.txt).
+
+Known issues carried over (not fixed in v19.1): the brief "not connected" flash every few seconds, and the brief garbled full-screen glyph flash while connected.
+
+---
+
+## v19
+
 
 <img src="photos/render_v19_punk_landscape_neon_pink_x3.png" alt="v19 landscape, Punk, Neon Pink theme (render from the firmware drawing code, not a hardware photo)" width="400">
 <img src="photos/render_v19_original_leprechaun_landscape_neon_green_x3.png" alt="v19 landscape, Original Leprechaun, Neon Green theme (render from the firmware drawing code, not a hardware photo)" width="400">
@@ -7,7 +64,7 @@
 
 *The four v19 images are renders produced by the firmware's own drawing code (host render test), not hardware photos. They are enlarged 3x.*
 
-**Latest version: v19** (December 16, 2026). Tested on hardware by Big. Release: [Hellzgate CYD Firmware v19](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.0). Source, build script and notes: [v19-src/](v19-src/).
+**v19** (December 16, 2026). Tested on hardware by Big. Release: [Hellzgate CYD Firmware v19](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.0). Source, build script and notes: [v19-src/](v19-src/).
 
 ## Changes in v19
 
