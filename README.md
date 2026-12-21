@@ -1,17 +1,23 @@
 # Hellzgate CYD Display Firmware v19.1
 
-<img src="photos/v19_1_evil_santa_portrait_red_native.png" alt="v19.1 portrait, Evil Santa Claus, HZ Red theme: white angled HZ on the hat, red glowing eyes (render from the firmware drawing code, not a hardware photo)" width="240">
+<img src="photos/v19_1_evil_santa_portrait_red_native.png" alt="v19.1 portrait, Evil Santa Claus, HZ Red theme: 3-tone shaded dulled collar-gray HZ on the hat, red glowing eyes (render from the firmware drawing code, not a hardware photo)" width="240">
 <img src="photos/v19_1_evil_santa_landscape_red_native.png" alt="v19.1 landscape, Evil Santa Claus, HZ Red theme, with NODES UP stacked above SOURCE (render from the firmware drawing code, not a hardware photo)" width="320">
 <img src="photos/v19_1_punk_devil_horns_portrait_pink_native.png" alt="v19.1 portrait, Punk with raised skeletal devil-horns left arm, Neon Pink theme (render from the firmware drawing code, not a hardware photo)" width="240">
 <img src="photos/v19_1_punk_devil_horns_landscape_pink_native.png" alt="v19.1 landscape, Punk with raised skeletal devil-horns left arm, Neon Pink theme (render from the firmware drawing code, not a hardware photo)" width="320">
 
-<img src="photos/v19_1_evil_santa_hat_face_closeup_x6.png" alt="v19.1 Evil Santa hat and face close-up in all 7 themes; in HZ Red the HZ is white and the eyes are red (6x render)" width="900">
+<img src="photos/v19_1_evil_santa_hat_face_closeup_x6.png" alt="v19.1 Evil Santa hat and face close-up in all 7 themes; in HZ Red and White the HZ is a 3-tone dulled collar-gray (6x render)" width="900">
+
+<img src="photos/v19_1_evil_grinch_portrait_green_native.png" alt="v19.1 portrait, Solo Evil Grinch, Neon Green theme (render from the firmware drawing code, not a hardware photo)" width="240">
+<img src="photos/v19_1_evil_grinch_landscape_green_native.png" alt="v19.1 landscape, Solo Evil Grinch, Neon Green theme (render from the firmware drawing code, not a hardware photo)" width="320">
+<img src="photos/v19_1_evil_santa_hzred_closeup_x8.png" alt="v19.1 Evil Santa close-up, HZ Red, 8x: 3-tone shaded HZ in the dulled whitish-gray of his collar fur, red glowing eyes (render)" width="460">
+
+<img src="photos/v19_1_evil_grinch_themes_closeup_x6.png" alt="v19.1 Solo Evil Grinch close-up in all 7 themes: glowing eyes follow the theme color (6x render)" width="900">
 
 <img src="photos/v19_1_punk_devil_horns_single_x8.png" alt="v19.1 Punk close-up, Neon Pink, 8x: raised left arm with skeletal devil-horns hand, joined to the jacket shoulder and triceps (render)" width="460">
 
 *The v19.1 images are renders produced by the firmware's own drawing code (host render test), not hardware photos.*
 
-**Latest version: v19.1** (December 21, 2026). Tested on hardware by Big. Release: [Hellzgate CYD Firmware v19.1](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.1). Source, build script and checksums: [v19.1-src/](v19.1-src/).
+**Latest version: v19.1** (December 21, 2026), updated with Solo Evil Grinch and the shaded Evil Santa HZ. Big tested the earlier v19.1 on hardware; this update has not been tested on hardware yet. Release: [Hellzgate CYD Firmware v19.1](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.1). Source, build script and checksums: [v19.1-src/](v19.1-src/).
 
 ## Changes in v19.1
 
@@ -19,16 +25,18 @@ v19.1 builds on v19. One sketch builds both the 2.8" CYD (ILI9341_2) and the 3.2
 
 - **New 5th character: Evil Santa Claus.** Pick him in the Character menu. He has a red Santa hat with a bold, angled HellzGate-style `HZ`, and evil glowing eyes.
 - **Evil Santa's theme:** picking him applies and saves Neon Blue. The Colors menu still overrides it afterwards.
-- **Hat `HZ` and eyes follow the theme color** in Neon Green, Neon Orange, Neon Pink, Neon Purple, Neon Blue and White.
-- **In HZ Red, the hat `HZ` is white** so it stands out on the red hat, while his eyes stay glowing HZ Red.
+- **Hat `HZ` and eyes follow the theme color** in Neon Green, Neon Orange, Neon Pink, Neon Purple and Neon Blue, with the `HZ` shaded in 3 tones of the theme color.
+- **In HZ Red and White, the hat `HZ` is a 3-tone dulled whitish-gray** matched to his collar fur (highlight, mid-tone and shadow), so it looks like the fur instead of bright white. In HZ Red his eyes stay glowing HZ Red.
+- **New 6th character: Solo Evil Grinch.** Pick him in the Character menu. He is a menacing dark-green shaggy Grinch bust with a razor-sharp grin and a tattered dark-red Santa coat with a fur collar. Picking him applies and saves Neon Green; the Colors menu still overrides it afterwards. His glowing eyes follow all 7 theme colors.
+- **Character menu:** now lists 6 characters (6 rows of 31 px in a popup 1 px taller), each with its 30x30 thumbnail.
 - **Punk throws the devil horns:** Punk's left arm (on the viewer's right) is raised high in his studded leather sleeve, with a shaded skeletal hand giving the rock-and-roll devil-horns sign (index and pinky up, thumb tucked across the curled fingers). Punk's body is scaled to 85% so the arm and hand are in proportion, and the raised arm joins his jacket solidly at the shoulder, armpit and triceps. His mohawk and eyes still follow all 7 themes.
 - **Landscape footer stacked:** in landscape, `NODES UP 9/9` now sits above `SOURCE /api/status`, both right-aligned under the node table like portrait. This leaves room beside the character for Punk's raised arm. The landscape mood label moved down below the stacked `SOURCE` line.
 - The version string is `v19.1`.
 
 | Board | Bin | Size | SHA-256 |
 |---|---|---|---|
-| 2.8" CYD ESP32-2432S028R (ILI9341_2) | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin | 4,128,768 bytes | fe5b726db81d468dd85ee1fa371afae07c61dc6abc75223d3be53cbd3e84a490 |
-| 3.2" ESP32-E E32R32P (ST7789) | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin | 4,128,768 bytes | 0fc28edabb56b1743fad089785e10988702d43f81c46e85252d7b2b85d34e3d9 |
+| 2.8" CYD ESP32-2432S028R (ILI9341_2) | Hellzgate_CYD_Display_ILI9341_2_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin | 4,128,768 bytes | 7db13598e58ef2a7cad6514538056dd0836d64e160282712bd81fa52b218e152 |
+| 3.2" ESP32-E E32R32P (ST7789) | Hellzgate_CYD_Display_3p2_ESP32E_ST7789_nodes_1to9_colors_devices_leprechaun_v19_1_merged_0x0.bin | 4,128,768 bytes | 831ba400f3a10eb025edf08012d37cdde3e6cfdfdf3c1727130278f5f4da5dc0 |
 
 Each bin is 4,128,768 bytes and is a single merged image (bootloader, partition table, app and SPIFFS). Flash it at offset **0x0** on a **4 MB** flash. The bins are attached individually to the [v19.1 release](https://github.com/Big-Jake44/hellzgate-cyd-firmware/releases/tag/v19.1); no zip is shipped.
 

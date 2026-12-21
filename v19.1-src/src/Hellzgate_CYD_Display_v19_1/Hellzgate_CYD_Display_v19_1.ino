@@ -1,5 +1,5 @@
 // ============================================================================
-// Hellzgate_CYD_Display_v19_1.ino  v19.1  --  adds Evil Santa Claus (5th character)
+// Hellzgate_CYD_Display_v19_1.ino  v19.1  --  adds Evil Santa Claus (5th character) + Evil Grinch (6th character)
 // Hellzgate_CYD_Display_v19.ino  v19  --  BUILD FOR HARDWARE TEST, NOT TESTED ON HARDWARE
 // v19 changes (from v18.1, Dec 16 2026; spec = V19_NOTES.md "v19 Plans" + the v10 mockup in /workspace/cyd-v19/renders):
 //   * Status screen drawing moved to v19_draw.h (also compiled by the host render test /workspace/cyd-v19/hosttest).
@@ -180,6 +180,7 @@
 #include "touch_logic.h"
 #include "v18_sprites.h"     // v18 characters + menu thumbnails (generated)
 #include "v19_santa_sprite.h" // v19.1: Evil Santa Claus sprite + menu thumbnail (generated)
+#include "v19_grinch_sprite.h" // v19.1: Evil Grinch (solo) sprite + menu thumbnail (generated)
 #include "v18_bg.h"          // v18-bg: Hell's Gate circuit board background (generated, 256-color RGB565 LUT + 1 B/px)
 #include "splash_red_plasma.h"   // v18.1: boot splash (red plasma Hellzgate logo v5)
 #define HZ_FW_VERSION "v19.1"
@@ -292,19 +293,19 @@ int colorIndex = 0;
 const char* const COLOR_LABELS[7] = { "Neon Green", "Neon Orange", "Neon Pink", "Neon Purple", "Neon Blue", "HZ Red", "White" };
 
 // ---- v18 characters ------------------------------------------------------------------------------
-enum { CHAR_PUNK = 0, CHAR_LEP = 1, CHAR_EVIL = 2, CHAR_RAVEN = 3, CHAR_SANTA = 4, CHAR_COUNT = 5 };   // v19.1: + Evil Santa
-const char* const CHAR_NAMES[CHAR_COUNT] = { "Punk", "The Leprechaun", "Evil Leprechaun", "Night Raven", "Evil Santa" };
-const char* const CHAR_TAGS[CHAR_COUNT] = { "DEFAULT", nullptr, nullptr, "NEW", "NEW" };   // NEW: Night Raven is PENDING Big's keep/drop call
-const char* const CHAR_BUBBLE2[CHAR_COUNT] = { "punk", "leprechaun", "evil one", "night raven", "evil santa" };
+enum { CHAR_PUNK = 0, CHAR_LEP = 1, CHAR_EVIL = 2, CHAR_RAVEN = 3, CHAR_SANTA = 4, CHAR_GRINCH = 5, CHAR_COUNT = 6 };   // v19.1: + Evil Santa, + Evil Grinch
+const char* const CHAR_NAMES[CHAR_COUNT] = { "Punk", "The Leprechaun", "Evil Leprechaun", "Night Raven", "Evil Santa", "Evil Grinch" };
+const char* const CHAR_TAGS[CHAR_COUNT] = { "DEFAULT", nullptr, nullptr, "NEW", "NEW", "NEW" };   // NEW: Night Raven is PENDING Big's keep/drop call
+const char* const CHAR_BUBBLE2[CHAR_COUNT] = { "punk", "leprechaun", "evil one", "night raven", "evil santa", "evil grinch" };
 int charIndex = CHAR_PUNK;      // NVS "chr" (default Punk)
 // landscape 144x144 slot (top-left) and speech bubble (top-left), from the approved full-screen mockups
-const int16_t CHAR_SLOT_X[CHAR_COUNT] = { 118, 0, 130, 132, 0 };
-const int16_t CHAR_SLOT_Y[CHAR_COUNT] = { 87, 0, 87, 87, 0 };
-const int16_t CHAR_BUB_X[CHAR_COUNT]  = { 198, 0, 246, 222, 0 };
-const int16_t CHAR_BUB_Y[CHAR_COUNT]  = { 86, 0, 94, 86, 0 };
+const int16_t CHAR_SLOT_X[CHAR_COUNT] = { 118, 0, 130, 132, 0, 0 };
+const int16_t CHAR_SLOT_Y[CHAR_COUNT] = { 87, 0, 87, 87, 0, 0 };
+const int16_t CHAR_BUB_X[CHAR_COUNT]  = { 198, 0, 246, 222, 0, 0 };
+const int16_t CHAR_BUB_Y[CHAR_COUNT]  = { 86, 0, 94, 86, 0, 0 };
 const int V18_SLOT = 144;
 const HzSprite* charSprite(int c) {
-  return c == CHAR_PUNK ? &PUNK_SPR : (c == CHAR_EVIL ? &EVIL_SPR : (c == CHAR_RAVEN ? &RAVEN_SPR : (c == CHAR_SANTA ? &SANTA_SPR : nullptr)));
+  return c == CHAR_PUNK ? &PUNK_SPR : (c == CHAR_EVIL ? &EVIL_SPR : (c == CHAR_RAVEN ? &RAVEN_SPR : (c == CHAR_SANTA ? &SANTA_SPR : (c == CHAR_GRINCH ? &GRINCH_SPR : nullptr))));
 }
 
 // v16: rotate step 0..3 (see touch_logic.h), saved in NVS key "rot"
@@ -777,7 +778,7 @@ static void drawRadio(int cx, int cy, bool on, uint16_t c) {   // 9x9 rounded bo
   }
 }
 static void drawThumb(int i, int x, int y) {                   // 30x30, 0x0000 = transparent
-  const uint16_t* t = (i == CHAR_SANTA) ? SANTA_THUMB : HZ_THUMBS[i];   // v19.1
+  const uint16_t* t = (i == CHAR_SANTA) ? SANTA_THUMB : (i == CHAR_GRINCH ? GRINCH_THUMB : HZ_THUMBS[i]);   // v19.1
   tft.startWrite();
   for (int yy = 0; yy < 30; yy++)
     for (int xx = 0; xx < 30; xx++) { uint16_t v = pgm_read_word(&t[yy * 30 + xx]); if (v) tft.drawPixel(x + xx, y + yy, v); }
@@ -812,7 +813,7 @@ void drawMenuRow(int row) {
     const char* tag = CHAR_TAGS[row];
     if (tag) {
       int tw = (int)strlen(tag) * 6 + 6, tx = PX + PW - 5 - tw, ty = y + (H - 2 - 11) / 2;
-      uint16_t tc = (row == CHAR_PUNK || row == CHAR_SANTA) ? fg : COL_SILVER;
+      uint16_t tc = (row == CHAR_PUNK || row == CHAR_SANTA || row == CHAR_GRINCH) ? fg : COL_SILVER;
       tft.drawRect(tx, ty, tw, 11, tc);
       menuText(tag, tx + 3, ty + 2, tc);
     }

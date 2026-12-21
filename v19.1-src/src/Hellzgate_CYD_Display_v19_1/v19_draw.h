@@ -12,7 +12,7 @@
 #include "v19_bg_pal.h"
 
 // ---- per-character default theme (NEON[] index): Punk Neon Pink, Leprechaun Neon Green, Evil HZ Red, Raven Neon Purple, Evil Santa Neon Blue
-static const uint8_t V19_CHAR_THEME[5] = { 2, 0, 5, 3, 4 };   // v19.1: Evil Santa -> Neon Blue (frost/ice)
+static const uint8_t V19_CHAR_THEME[6] = { 2, 0, 5, 3, 4, 0 };   // v19.1: Evil Santa -> Neon Blue (frost/ice), Evil Grinch -> Neon Green
 static const uint16_t V19_REC_GREEN = 0x3FE2;   // color565(0x39,0xFF,0x14): REC is always Neon Green
 static const uint16_t V19_OUTLINE = 0x0000;     // 1 px black text outline (8-neighbour ring)
 
@@ -78,11 +78,20 @@ void buildV18Palette() {
     const HzPalEnt& e = s->pal[i];
     int r = e.r, g = e.g, b = e.b;
     if (e.theme) {
-      // v19.1: in HZ Red, Evil Santa's hat "HZ" (SANTA_PAL index 10 only) draws white like the White theme; his eyes stay HZ Red.
-      const NeonChoice& tc = (charIndex == CHAR_SANTA && colorIndex == 5 && i == 10) ? NEON[6] : t;
-      r = hzClamp255(e.ar + (e.k256 * tc.r) / 256);
-      g = hzClamp255(e.ag + (e.k256 * tc.g) / 256);
-      b = hzClamp255(e.ab + (e.k256 * tc.b) / 256);
+      // Evil Santa's hat "HZ" is 3-tone shaded: index 116 = highlight, 10 = mid, 117 = shadow.
+      // HZ Red (5) and White (6): dulled whitish-gray collar-fur ramp, palette idx 22 / 24 / 21.
+      // His glowing eyes stay the theme color (HZ Red on HZ Red). Other themes: shaded ramp of the theme color.
+      if (charIndex == CHAR_SANTA && (colorIndex == 5 || colorIndex == 6) && (i == 10 || i == 116 || i == 117)) {
+        if (i == 116)     { r = 205; g = 194; b = 188; }   // highlight: collar fur idx 22
+        else if (i == 10) { r = 188; g = 176; b = 169; }   // mid:       collar fur idx 24
+        else              { r = 156; g = 147; b = 142; }   // shadow:    collar fur idx 21
+      }
+      else {
+        const NeonChoice& tc = t;
+        r = hzClamp255(e.ar + (e.k256 * tc.r) / 256);
+        g = hzClamp255(e.ag + (e.k256 * tc.g) / 256);
+        b = hzClamp255(e.ab + (e.k256 * tc.b) / 256);
+      }
     }
     v18Pal[i] = tft.color565(r, g, b);
   }

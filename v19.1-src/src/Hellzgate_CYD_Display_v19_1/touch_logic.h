@@ -81,7 +81,7 @@ static inline void tl_uiToCanon(int rot, int X, int Y, int* x, int* y) {
    Landscape x 116-315, y 22-236; portrait x 36-235, y 101-315. */
 #define TL_POP_W 200
 #define TL_POP_HDR 26                  /* header strip; separator at popY + 26 */
-#define TL_POP_H 215
+#define TL_POP_H 216                   /* v19.1: +1 px so 6 character rows fit */
 #define TL_LVL_TOP 0
 #define TL_LVL_COLORS 1
 #define TL_LVL_CHAR 2                  /* v18: Character submenu */
@@ -97,8 +97,8 @@ static inline void tl_uiToCanon(int rot, int X, int Y, int* x, int* y) {
 #define TL_DSP_ROW_H 46
 #define TL_COL_ITEMS 8                 /* 7 colors + Back */
 #define TL_COL_ROW_H 23
-#define TL_CHR_ITEMS 5                 /* Punk, The Leprechaun, Evil Leprechaun, Night Raven, Evil Santa (v19.1) */
-#define TL_CHR_ROW_H 36                /* v19.1: 5 rows x 36 px = 180 px (was 4 x 45) so all fit the 215 px popup; 30 px thumbs fit */
+#define TL_CHR_ITEMS 6                 /* Punk, The Leprechaun, Evil Leprechaun, Night Raven, Evil Santa, Evil Grinch (v19.1) */
+#define TL_CHR_ROW_H 31                /* v19.1: 6 rows x 31 px = 186 px so all fit the 216 px popup; 30 px thumbs fit */
 #define TL_TMO_ITEMS 5                 /* v18.1: 15 s, 30 s, 60 s, 120 s, Never */
 #define TL_TMO_ROW_H 30
 #define TL_SYS_ITEMS 3                 /* v18.1: Firmware, Battery, Board */
